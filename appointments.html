@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Appointments - Hospital Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Hospital</a>
+        <div class="collapse navbar-collapse">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="patients.html">Patients</a></li>
+            <li class="nav-item"><a class="nav-link" href="doctors.html">Doctors</a></li>
+            <li class="nav-item"><a class="nav-link active" href="appointments.html">Appointments</a></li>
+          </ul>
+          <button class="btn btn-outline-light" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container py-4">
+      <h1>Appointments</h1>
+      <div class="row">
+        <div class="col-lg-4">
+          <div class="card p-3 mb-3">
+            <h5>Schedule Appointment</h5>
+            <form id="scheduleForm">
+              <div class="mb-2">
+                <select name="patient_id" id="patientSelect" class="form-select" required>
+                  <option value="">Select patient</option>
+                </select>
+              </div>
+              <div class="mb-2">
+                <select name="doctor_id" id="doctorSelect" class="form-select" required>
+                  <option value="">Select doctor</option>
+                </select>
+              </div>
+              <div class="mb-2">
+                <input name="appointment_date" type="datetime-local" class="form-control" required>
+              </div>
+              <div class="d-grid"><button class="btn btn-success">Schedule</button></div>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="card p-3">
+            <h5>All Appointments</h5>
+            <div id="appointmentsTable"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+  <script src="script.js"></script>
+    <script>
+      if (!localStorage.getItem('loggedIn')) {
+        window.location.href = 'index.html';
+      }
+
+      function logout() {
+        localStorage.removeItem('loggedIn');
+        window.location.href = 'index.html';
+      }
+
+      document.getElementById('scheduleForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        scheduleAppointment();
+      });
+
+      loadAppointments();
+      loadFormOptions();
+    </script>
+  </body>
+</html>
+
+
